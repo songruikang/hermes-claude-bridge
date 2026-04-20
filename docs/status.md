@@ -1,6 +1,6 @@
 # Hermes 项目状态
 
-> 最后更新：2026-04-20 23:50
+> 最后更新：2026-04-21 07:20
 
 ## 项目目标
 
@@ -36,9 +36,9 @@
 - [x] 清理无效 ANTHROPIC_API_KEY
 - [x] 完成 executor 层设计（docs/superpowers/specs/2026-04-20-executor-layer-design.md）
 - [x] 建立项目文档体系（CLAUDE.md + status.md + daily/）
-- [ ] 实现 executor 三个模块（claude_runner / task_handler / run.py）
-- [ ] 端到端验证：Hermes 写任务 → executor 执行 → 结果回写
-- [ ] 建立 .hermes/config.json 和示例任务
+- [x] 实现 executor 三个模块（claude_runner / task_handler / run.py）
+- [x] 端到端验证：Hermes 写任务 → executor 执行 → 结果回写
+- [x] 建立 .hermes/config.json 和示例任务
 
 ## 子项目
 
