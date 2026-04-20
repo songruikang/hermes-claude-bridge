@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "travel-agent": {
+      "path": "projects/travel-agent",
+      "test_command": "pytest tests/ -x -q",
+      "default_model": "sonnet"
+    }
+  },
+  "defaults": {
+    "model": "sonnet",
+    "timeout": 120,
+    "test_enabled": true
+  }
+}
