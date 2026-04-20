@@ -1,0 +1,27 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "base_area": "Canal Belt",
+      "activities": ["运河区散步", "九条街", "晚餐"],
+      "transport": "walk + tram",
+      "notes": "适合周五晚轻量进入"
+    },
+    {
+      "day": 2,
+      "base_area": "Museumplein",
+      "activities": ["博物馆区", "Vondelpark", "De Pijp"],
+      "transport": "tram + walk",
+      "notes": "区域集中，周末短途体验好"
+    },
+    {
+      "day": 3,
+      "base_area": "Jordaan",
+      "activities": ["街区漫步", "咖啡馆", "返程"],
+      "transport": "walk",
+      "notes": "返程前适合低密度安排"
+    }
+  ],
+  "rail_booking_advice": [],
+  "local_transport_advice": ["核心区步行即可，必要时补 tram"]
+}

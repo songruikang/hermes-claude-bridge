@@ -1,0 +1,27 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "base_area": "Gothic Quarter",
+      "activities": ["哥特区夜逛", "海边散步", "Tapas 晚餐"],
+      "transport": "walk",
+      "notes": "晚到也能轻松进入状态"
+    },
+    {
+      "day": 2,
+      "base_area": "Eixample",
+      "activities": ["圣家堂外观", "格拉西亚大道", "巴特罗之家片区"],
+      "transport": "metro + walk",
+      "notes": "景点集中，短途效率高"
+    },
+    {
+      "day": 3,
+      "base_area": "Barceloneta",
+      "activities": ["海滩散步", "轻 brunch", "回程"],
+      "transport": "metro + walk",
+      "notes": "返程前低体力安排"
+    }
+  ],
+  "rail_booking_advice": [],
+  "local_transport_advice": ["建议购买 Hola Barcelona 交通票"]
+}

@@ -1,0 +1,27 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "base_area": "Le Marais",
+      "activities": ["Le Marais 漫步", "塞纳河傍晚散步", "法式小酒馆晚餐"],
+      "transport": "walk + metro",
+      "notes": "适合周五晚到后的轻量行程"
+    },
+    {
+      "day": 2,
+      "base_area": "Louvre / Tuileries",
+      "activities": ["卢浮宫外部区域", "杜乐丽花园", "歌剧院周边"],
+      "transport": "metro + walk",
+      "notes": "高密度经典区域，一天内可串起来"
+    },
+    {
+      "day": 3,
+      "base_area": "Montmartre",
+      "activities": ["圣心堂", "蒙马特街区", "咖啡馆休息"],
+      "transport": "metro + walk",
+      "notes": "返程前安排轻量收尾"
+    }
+  ],
+  "rail_booking_advice": [],
+  "local_transport_advice": ["建议购买 1-2 日地铁票", "核心区域以步行为主"]
+}

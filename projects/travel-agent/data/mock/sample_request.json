@@ -1,0 +1,9 @@
+{
+  "origin": "LON",
+  "max_budget_eur": 250,
+  "min_days": 2,
+  "max_days": 4,
+  "allow_monday_leave": true,
+  "red_eye_tolerance": "low",
+  "pace_preference": "medium"
+}

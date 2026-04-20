@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Agent MVP</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="panel form-panel">
+      <h1>Travel Agent MVP</h1>
+      <p class="muted">今天的 demo：mock 数据 + 单页可视化，不接真实 API。</p>
+      <form method="post" action="/plan" class="grid-form">
+        <label>出发地
+          <input type="text" name="origin" value="{{ defaults.origin }}" />
+        </label>
+        <label>最大预算（EUR）
+          <input type="number" name="max_budget_eur" value="{{ defaults.max_budget_eur }}" />
+        </label>
+        <label>最少天数
+          <input type="number" name="min_days" min="2" max="4" value="{{ defaults.min_days }}" />
+        </label>
+        <label>最多天数
+          <input type="number" name="max_days" min="2" max="4" value="{{ defaults.max_days }}" />
+        </label>
+        <label>允许周一请假
+          <select name="allow_monday_leave">
+            <option value="true" {% if defaults.allow_monday_leave %}selected{% endif %}>允许</option>
+            <option value="false" {% if not defaults.allow_monday_leave %}selected{% endif %}>不允许</option>
+          </select>
+        </label>
+        <label>红眼容忍度
+          <select name="red_eye_tolerance">
+            <option value="low" {% if defaults.red_eye_tolerance == 'low' %}selected{% endif %}>低</option>
+            <option value="medium" {% if defaults.red_eye_tolerance == 'medium' %}selected{% endif %}>中</option>
+            <option value="high" {% if defaults.red_eye_tolerance == 'high' %}selected{% endif %}>高</option>
+          </select>
+        </label>
+        <label>旅行节奏
+          <select name="pace_preference">
+            <option value="light" {% if defaults.pace_preference == 'light' %}selected{% endif %}>轻松</option>
+            <option value="medium" {% if defaults.pace_preference == 'medium' %}selected{% endif %}>中等</option>
+            <option value="dense" {% if defaults.pace_preference == 'dense' %}selected{% endif %}>紧凑</option>
+          </select>
+        </label>
+        <button type="submit">Run Demo</button>
+      </form>
+    </section>
+
+    {% if result %}
+    <section class="panel">
+      <h2>推荐结论</h2>
+      <p>{{ result.summary }}</p>
+    </section>
+
+    <section class="panel">
+      <h2>Top 3 候选</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>目的地</th>
+            <th>总分</th>
+            <th>成本</th>
+            <th>时间</th>
+            <th>体力</th>
+            <th>周末可玩性</th>
+            <th>解释</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for candidate in result.top_candidates %}
+          <tr>
+            <td>{{ candidate.destination }}</td>
+            <td>{{ candidate.score }}</td>
+            <td>{{ candidate.cost_score }}</td>
+            <td>{{ candidate.time_score }}</td>
+            <td>{{ candidate.fatigue_score }}</td>
+            <td>{{ candidate.weekend_playability_score }}</td>
+            <td>{{ candidate.explanations | join('；') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <h2>返程 Tradeoff</h2>
+        {% for option in result.selected_tradeoff.options %}
+        <div class="card">
+          <strong>{{ option.strategy }}</strong>
+          <ul>
+            <li>价格变化：{{ option.price_delta }} EUR</li>
+            <li>请假成本：{{ option.leave_cost }} 天</li>
+            <li>体力成本：{{ option.fatigue_cost }}</li>
+            <li>可用游玩时长：{{ option.usable_time_hours }} 小时</li>
+            <li>{{ option.summary }}</li>
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      <div>
+        <h2>行程建议</h2>
+        {% for day in result.selected_itinerary.days %}
+        <div class="card">
+          <strong>Day {{ day.day }} · {{ day.base_area }}</strong>
+          <p>{{ day.notes }}</p>
+          <ul>
+            {% for item in day.activities %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          <p class="muted">交通：{{ day.transport }}</p>
+        </div>
+        {% endfor %}
+        <p class="muted">市内交通建议：{{ result.selected_itinerary.local_transport_advice | join('；') }}</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Assumptions</h2>
+      <ul>
+        {% for item in result.assumptions %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

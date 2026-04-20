@@ -1,0 +1,27 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "base_area": "Centro Storico",
+      "activities": ["纳沃纳广场", "万神殿外部", "夜间街区漫步"],
+      "transport": "walk",
+      "notes": "适合首晚慢节奏探索"
+    },
+    {
+      "day": 2,
+      "base_area": "Colosseo",
+      "activities": ["斗兽场周边", "古罗马广场", "Monti 用餐"],
+      "transport": "metro + walk",
+      "notes": "历史景点密度高，但步行较多"
+    },
+    {
+      "day": 3,
+      "base_area": "Trastevere",
+      "activities": ["街区闲逛", "咖啡馆", "返程"],
+      "transport": "tram + walk",
+      "notes": "适合回程前放松"
+    }
+  ],
+  "rail_booking_advice": [],
+  "local_transport_advice": ["市中心建议以步行为主，注意石板路体力消耗"]
+}
