@@ -4,6 +4,8 @@
 
 ## 角色定位
 
+> `CLAUDE.md` 是当前 Project 的唯一权威协作规则来源。若其他文档与本文件冲突，以本文件为准。
+
 | 角色 | 驱动 | 职责 |
 |------|------|------|
 | 用户 | 人 | 定方向、做决策、验收 |
@@ -13,6 +15,44 @@
 - Hermes 负责思考和拆解，Claude Code 负责实现和验证
 - 用户可以直接与 Claude Code 协作（跳过 Hermes），此时 Claude Code 可参与设计讨论
 - Hermes 通过 `.hermes/tasks/` 文件协议向 Claude Code 下发任务
+
+## 正式实现协议
+
+### 正式链路
+
+所有代码实现类任务默认走这条链路：
+
+`用户 → Hermes → .hermes/tasks/task-xxx.json → python3 executor/run.py <task-id> → Claude Code → 回写结果 → Hermes 验收 → 用户决策`
+
+### 用户职责
+
+- 定目标
+- 定约束
+- 下“开始规划 / 开始实现 / 检查 / 提交”等指令
+- 做验收决策
+
+### Hermes 职责
+
+- 读取 `CLAUDE.md`、`docs/status.md` 和相关代码上下文
+- 先给方案，再动手
+- 规划文档默认写到 Hermes 根目录 `.hermes/plans/`
+- 进入实现阶段后，必须先写 `.hermes/tasks/<task-id>.json`
+- 必须通过 `python3 executor/run.py <task-id>` 触发 Claude Code
+- 读取任务回写结果，再向用户汇报“做了什么 / 测了什么 / 风险 / 下一步”
+
+### Claude Code 职责
+
+- 只在任务 `project` 指定的目录里工作
+- 只修改当前任务 prompt 明确允许的文件范围
+- 必须跑相关测试或脚本验证
+- 必须把结果回写到任务文件，不只是在聊天里口头汇报
+
+### 硬规则
+
+- 禁止把 `delegate_task` 作为代码实现主流程；它只可用于研究、方案比较、非正式探索
+- Claude Code 默认不得修改 `executor/`、`.hermes/`、其他 project，除非任务 prompt 明确允许
+- 所有测试结果必须回写任务文件
+- 用户没说“提交”前，不主动 commit / push
 
 ## 用户画像
 

@@ -1,6 +1,6 @@
 # Hermes 项目状态
 
-> 最后更新：2026-04-21 07:20
+> 最后更新：2026-04-21 01:06
 
 ## 项目目标
 
@@ -14,6 +14,7 @@
                               .hermes/tasks/ （文件协议）
 ```
 
+- 正式协作规则以 `CLAUDE.md` 为准
 - 任务协议：JSON 文件，Hermes 写入，executor 执行，Hermes 读取结果
 - 执行策略：按需触发（Hermes 主动调用），不自动监听
 - 验收流程：claude -p 写代码 → 跑 pytest → 结果回写 → Hermes 决策
